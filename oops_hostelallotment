@@ -1,0 +1,153 @@
+
+import java.util.Scanner;
+
+class Student {
+    String name;
+    char gender;
+    String course;
+
+    Student(String name, char gender, String course) {
+        this.name = name;
+        this.gender = gender;
+        this.course = course;
+    }
+}
+
+class Room {
+    int capacity = 2;
+    int count = 0;
+    Student[] occupants = new Student[capacity];
+
+    boolean canAllot(Student s) {
+        if (count == capacity) {
+            return false;
+        }
+
+        if (count == 0) {
+            return true;
+        }
+
+        Student first = occupants[0];
+
+        return first.gender == s.gender
+                && first.course.equals(s.course);
+    }
+
+    boolean allot(Student s) {
+        if (!canAllot(s)) {
+            return false;
+        }
+
+        occupants[count] = s;
+        count++;
+        return true;
+    }
+}
+
+public class hostelallotmentwithclass{
+
+    static int allotStudent(Room[] rooms, Student s) {
+
+        
+        for (int i = 0; i < rooms.length; i++) {
+            if (rooms[i].count == 1
+                    && rooms[i].canAllot(s)) {
+                rooms[i].allot(s);
+                return i;
+            }
+        }
+
+        
+        for (int i = 0; i < rooms.length; i++) {
+            if (rooms[i].count == 0) {
+                rooms[i].allot(s);
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter number of students: ");
+        int totalStudents = sc.nextInt();
+        sc.nextLine();
+
+        System.out.print("Enter number of rooms: ");
+        int totalRooms = sc.nextInt();
+        sc.nextLine();
+
+        Room[] rooms = new Room[totalRooms];
+
+        for (int i = 0; i < totalRooms; i++) {
+            rooms[i] = new Room();
+        }
+
+        Student[] unallocated = new Student[totalStudents];
+        int unallocatedCount = 0;
+
+        for (int i = 0; i < totalStudents; i++) {
+            System.out.println("\nEnter details for student "
+                    + (i + 1));
+
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+
+            System.out.print("Gender (M/F): ");
+            char gender = sc.nextLine().trim()
+                    .toUpperCase().charAt(0);
+
+            System.out.print("Course (UG/PG): ");
+            String course = sc.nextLine().trim()
+                    .toUpperCase();
+
+            Student s = new Student(name, gender, course);
+
+            int roomIndex = allotStudent(rooms, s);
+
+            if (roomIndex != -1) {
+                System.out.println(name
+                        + " allocated to Room "
+                        + (roomIndex + 1));
+            } else {
+                System.out.println(name
+                        + " could not be allocated.");
+
+                unallocated[unallocatedCount] = s;
+                unallocatedCount++;
+            }
+        }
+
+        System.out.println("FINAL ROOM ALLOTMENT");
+
+        for (int i = 0; i < rooms.length; i++) {
+            System.out.println("Room " + (i + 1) + ":");
+
+            if (rooms[i].count == 0) {
+                System.out.println("Empty");
+            } else {
+                for (int j = 0; j < rooms[i].count; j++) {
+                    Student s = rooms[i].occupants[j];
+
+                    System.out.println(
+                            s.name + " | "
+                            + s.gender + " | "
+                            + s.course
+                    );
+                }
+            }
+        }
+
+        System.out.println("UNALLOCATED STUDENTs");
+
+        if (unallocatedCount == 0) {
+            System.out.println("All students have been allocated.");
+        } else {
+            for (int i = 0; i < unallocatedCount; i++) {
+                System.out.println(unallocated[i].name);
+            }
+        }
+
+        sc.close();
