@@ -1,0 +1,87 @@
+
+class Employee {
+    int empId;
+    String name;
+    String department;
+
+    
+    Employee(int empId, String name, String department) {
+        this.empId = empId;
+        this.name = name;
+        this.department = department;
+    }
+
+    
+    double calculateSalary() {
+        return 0.0;
+    }
+
+    
+    void display() {
+        System.out.println("Employee ID: " + empId);
+        System.out.println("Name: " + name);
+        System.out.println("Department: " + department);
+        System.out.println("Salary: " + calculateSalary());
+    }
+}
+
+
+class FullTimeEmployee extends Employee {
+    double baseSalary;
+    double bonus;
+
+    FullTimeEmployee(int empId, String name, String department,
+                     double baseSalary, double bonus) {
+
+        super(empId, name, department);
+
+        this.baseSalary = baseSalary;
+        this.bonus = bonus;
+    }
+
+    
+    @Override
+    double calculateSalary() {
+        return baseSalary + bonus;
+    }
+}
+
+
+class PartTimeEmployee extends Employee {
+    double hoursWorked;
+    double hourlyRate;
+
+    PartTimeEmployee(int empId, String name, String department,
+                     double hoursWorked, double hourlyRate) {
+
+        super(empId, name, department);
+
+        this.hoursWorked = hoursWorked;
+        this.hourlyRate = hourlyRate;
+    }
+
+  
+    @Override
+    double calculateSalary() {
+        return hoursWorked * hourlyRate;
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        FullTimeEmployee e1 = new FullTimeEmployee(
+            101, "Rahul", "IT", 30000, 5000
+        );
+
+        PartTimeEmployee e2 = new PartTimeEmployee(
+            102, "Aman", "HR", 80, 200
+        );
+
+        System.out.println("Full Time Employee Details:");
+        e1.display();
+
+        System.out.println("\nPart Time Employee Details:");
+        e2.display();
+    }
+}
